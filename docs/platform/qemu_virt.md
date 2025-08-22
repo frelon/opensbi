@@ -62,6 +62,7 @@ called `Image`) rather than an ELF (`vmlinux`).
 Example of building a Linux kernel:
 ```
 make ARCH=riscv CROSS_COMPILE=riscv64-linux- defconfig
+./scripts/config --set-str CONFIG_CMDLINE "root=/dev/vda rw console=ttyS0"
 make ARCH=riscv CROSS_COMPILE=riscv64-linux- Image
 ```
 
@@ -75,8 +76,7 @@ Run:
 qemu-system-riscv64 -M virt -m 256M -nographic \
 	-bios build/platform/generic/firmware/fw_payload.elf \
 	-drive file=<path_to_linux_rootfs>,format=raw,id=hd0 \
-	-device virtio-blk-device,drive=hd0 \
-	-append "root=/dev/vda rw console=ttyS0"
+	-device virtio-blk-device,drive=hd0
 ```
 or
 ```
