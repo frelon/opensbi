@@ -75,7 +75,7 @@ Run:
 ```
 qemu-system-riscv64 -M virt -m 256M -nographic \
 	-bios build/platform/generic/firmware/fw_payload.bin \
-	-drive file=<path_to_linux_rootfs>,format=raw,id=hd0 \
+	-drive file=<path_to_linux_rootfs>,format=raw,id=hd0,if=none \
 	-device virtio-blk-device,drive=hd0
 ```
 or
